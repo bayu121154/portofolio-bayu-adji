@@ -720,15 +720,15 @@
   <main class="lyb-wrap">
     <!-- TOP NAVBAR MENU -->
     <nav class="lyb-navbar" aria-label="Navigasi Portofolio">
-      <a class="lyb-brand" href="#profil" onclick="switchTab('profil'); return false;">
+      <a class="lyb-brand" href="#profile" onclick="switchTab('profile'); return false;">
         &lt;<span>LybTech</span>/&gt;
       </a>
 
       <div class="lyb-nav-tabs" role="tablist">
         <!-- TAB 1: PROFIL (ICON USER) -->
-        <button class="lyb-tab-btn active" data-tab="profil" onclick="switchTab('profil')" role="tab">
+        <button class="lyb-tab-btn active" data-tab="profile" onclick="switchTab('profile')" role="tab">
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          Profil
+          Profile
         </button>
 
         <!-- TAB 2: KEGIATAN / GALERI (ICON CAMERA) -->
@@ -748,7 +748,7 @@
     <!-- ==========================================
          HALAMAN 1: PROFIL UTAMA
          ========================================== -->
-    <div id="tab-profil" class="lyb-tab-panel active">
+    <div id="tab-profile" class="lyb-tab-panel active">
       <header class="lyb-hero">
         <div class="lyb-avatar-box">
           <div class="lyb-avatar-inner">
@@ -785,7 +785,7 @@
 
       <!-- AKTIVITAS & LAYANAN UTAMA -->
       <section class="lyb-section">
-        <h2 class="lyb-sec-title">// Profil &amp; Aktivitas Utama</h2>
+        <h2 class="lyb-sec-title">// Profile &amp; Aktivitas Utama</h2>
         <div class="lyb-grid-3">
           <div class="lyb-card">
             <div class="lyb-card-icon">
@@ -1119,7 +1119,7 @@
     // Buka tab otomatis jika URL memakai hash (#kegiatan atau #productivity)
     window.addEventListener('DOMContentLoaded', () => {
       const hash = window.location.hash.replace('#', '');
-      if (['profil', 'kegiatan', 'productivity'].includes(hash)) {
+      if (['profile', 'kegiatan', 'productivity'].includes(hash)) {
         switchTab(hash);
       }
     });
