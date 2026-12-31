@@ -6,7 +6,7 @@
   <title>Bayu Adji Setiawan (LybTech) — Tech Enthusiast, IT Support &amp; Blogger</title>
   <meta name="description" content="Portofolio Bayu Adji Setiawan (LybTech). Tech creator, blogger SEO, &amp; jasa servis PC/laptop di Kelapa Dua, Gading Serpong, Tangerang." />
 
-  <!-- Open Graph / Preview Saat Link Dibagikan ke WA & Sosmed -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Bayu Adji Setiawan (LybTech) — Portfolio &amp; IT Support" />
   <meta property="og:description" content="Tech creator, blogger SEO, &amp; penyedia jasa servis PC/laptop di Kelapa Dua, Gading Serpong, Tangerang." />
@@ -40,7 +40,7 @@
     body {
       padding: 28px 16px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
     }
 
@@ -49,7 +49,7 @@
       max-width: 960px;
       background: #0b0f19;
       color: #e2e8f0;
-      padding: 36px 28px;
+      padding: 24px 28px 32px;
       border-radius: 22px;
       border: 1px solid rgba(56, 189, 248, 0.18);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
@@ -79,6 +79,91 @@
       pointer-events: none;
     }
 
+    /* TOP NAVIGATION BAR */
+    .lyb-navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      position: relative;
+      z-index: 2;
+    }
+
+    .lyb-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .lyb-brand span {
+      color: #38bdf8;
+    }
+
+    .lyb-nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .lyb-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lyb-tab-btn:hover {
+      color: #f1f5f9;
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .lyb-tab-btn.active {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.28), rgba(14, 165, 233, 0.18));
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 2px 10px rgba(14, 165, 233, 0.15);
+    }
+
+    /* PANEL KONTEN TAB */
+    .lyb-tab-panel {
+      display: none;
+      position: relative;
+      z-index: 1;
+      animation: lybFadeIn 0.28s ease;
+    }
+
+    .lyb-tab-panel.active {
+      display: block;
+    }
+
+    @keyframes lybFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HERO */
     .lyb-hero {
       display: flex;
       flex-wrap: wrap;
@@ -86,8 +171,6 @@
       align-items: center;
       padding-bottom: 28px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-      position: relative;
-      z-index: 1;
     }
 
     .lyb-avatar-box {
@@ -213,10 +296,13 @@
       transform: translateY(-2px);
     }
 
+    /* SECTIONS & CARDS */
     .lyb-section {
-      margin-top: 32px;
-      position: relative;
-      z-index: 1;
+      margin-top: 28px;
+    }
+
+    .lyb-section:first-child {
+      margin-top: 0;
     }
 
     .lyb-sec-title {
@@ -238,9 +324,21 @@
       background: linear-gradient(90deg, rgba(56, 189, 248, 0.3), transparent);
     }
 
+    .lyb-page-intro {
+      margin: 0 0 22px 0;
+      font-size: 14.5px;
+      color: #94a3b8;
+    }
+
     .lyb-grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .lyb-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 16px;
     }
 
@@ -331,6 +429,139 @@
       text-decoration: underline;
     }
 
+    /* GALERI KEGIATAN */
+    .lyb-gallery-card {
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lyb-gallery-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .lyb-gallery-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0f172a;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .lyb-gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+      display: block;
+    }
+
+    .lyb-gallery-card:hover .lyb-gallery-thumb img {
+      transform: scale(1.05);
+    }
+
+    .lyb-gallery-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(11, 15, 25, 0.82);
+      backdrop-filter: blur(6px);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .lyb-gallery-body {
+      padding: 16px 18px;
+      flex: 1;
+    }
+
+    .lyb-gallery-body h3 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .lyb-gallery-body p {
+      margin: 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* PRODUCTIVITY ITEMS */
+    .lyb-tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lyb-tool-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: rgba(17, 24, 39, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 14px;
+      padding: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .lyb-tool-item:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(20, 29, 47, 0.9);
+    }
+
+    .lyb-tool-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lyb-tool-info h4 {
+      margin: 0 0 4px 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lyb-tool-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .lyb-tool-info p {
+      margin: 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    /* SOCIAL LINKS */
     .lyb-social-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -380,6 +611,68 @@
       color: #f1f5f9;
     }
 
+    /* LIGHTBOX PREVIEW GAMBAR */
+    .lyb-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 17, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lyb-lightbox.open {
+      display: flex;
+    }
+
+    .lyb-lightbox-content {
+      max-width: 820px;
+      width: 100%;
+      background: #0b0f19;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
+    }
+
+    .lyb-lightbox-content img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      background: #050811;
+      display: block;
+    }
+
+    .lyb-lightbox-caption {
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lyb-lightbox-close {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .lyb-lightbox-close:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+    }
+
     .lyb-footer {
       margin-top: 32px;
       padding-top: 18px;
@@ -388,15 +681,30 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: #64748b;
+      position: relative;
+      z-index: 1;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       body {
-        padding: 14px 10px;
+        padding: 12px 10px;
       }
       .lyb-wrap {
-        padding: 22px 16px;
+        padding: 18px 16px 24px;
         border-radius: 16px;
+      }
+      .lyb-navbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .lyb-nav-tabs {
+        justify-content: space-between;
+      }
+      .lyb-tab-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 8px;
+        font-size: 12.5px;
       }
       .lyb-name {
         font-size: 22px;
@@ -410,188 +718,418 @@
 </head>
 <body>
   <main class="lyb-wrap">
-    <!-- HERO / PROFIL UTAMA -->
-    <header class="lyb-hero">
-      <div class="lyb-avatar-box">
-        <div class="lyb-avatar-inner">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWbhEVeJ1WnnhS74-pj4UC6pIMuEzKnDis3lXtY0nli2dQd3RHkYow71wFUxslTmBkdfOmOPd9t3YKa6TYurTcqzGh54crIpnXcZE1vdBbBb-tJKIsXiM_mlwdTmcZibps-3w8aIxQAqe2hkeTGV0YNb32R27gvd4bJEGHjwHVxeplrSIw_8HDdNPhhwRr/s1200/Pas%20Poto%202022.jpg" alt="Bayu Adji Setiawan" />
-        </div>
-      </div>
+    <!-- TOP NAVBAR MENU -->
+    <nav class="lyb-navbar" aria-label="Navigasi Portofolio">
+      <a class="lyb-brand" href="#profil" onclick="switchTab('profil'); return false;">
+        &lt;<span>LybTech</span>/&gt;
+      </a>
 
-      <div class="lyb-hero-info">
-        <div class="lyb-status">
-          <span class="lyb-dot"></span>
-          Kelapa Dua / Gading Serpong, Tangerang
+      <div class="lyb-nav-tabs" role="tablist">
+        <!-- TAB 1: PROFIL (ICON USER) -->
+        <button class="lyb-tab-btn active" data-tab="profil" onclick="switchTab('profil')" role="tab">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profil
+        </button>
+
+        <!-- TAB 2: KEGIATAN / GALERI (ICON CAMERA) -->
+        <button class="lyb-tab-btn" data-tab="kegiatan" onclick="switchTab('kegiatan')" role="tab">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Kegiatan
+        </button>
+
+        <!-- TAB 3: PRODUCTIVITY (ICON ZAP / PETIR) -->
+        <button class="lyb-tab-btn" data-tab="productivity" onclick="switchTab('productivity')" role="tab">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Productivity
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==========================================
+         HALAMAN 1: PROFIL UTAMA
+         ========================================== -->
+    <div id="tab-profil" class="lyb-tab-panel active">
+      <header class="lyb-hero">
+        <div class="lyb-avatar-box">
+          <div class="lyb-avatar-inner">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiWbhEVeJ1WnnhS74-pj4UC6pIMuEzKnDis3lXtY0nli2dQd3RHkYow71wFUxslTmBkdfOmOPd9t3YKa6TYurTcqzGh54crIpnXcZE1vdBbBb-tJKIsXiM_mlwdTmcZibps-3w8aIxQAqe2hkeTGV0YNb32R27gvd4bJEGHjwHVxeplrSIw_8HDdNPhhwRr/s1200/Pas%20Poto%202022.jpg" alt="Bayu Adji Setiawan" />
+          </div>
         </div>
-        <h1 class="lyb-name">Bayu Adji Setiawan</h1>
-        <span class="lyb-handle">@lybtech_121154 • Tech Enthusiast &amp; IT Support</span>
-        <p class="lyb-bio">
-          Kreator konten teknologi, blogger, sekaligus penyedia jasa <strong>Servis PC &amp; Laptop</strong>. 
-          Fokus membagikan solusi perangkat keras, tips komputer, kurasi <em>freeware</em>, serta pengembangan konten berbasis SEO dan informasi IT.
+
+        <div class="lyb-hero-info">
+          <div class="lyb-status">
+            <span class="lyb-dot"></span>
+            Kelapa Dua / Gading Serpong, Tangerang
+          </div>
+          <h1 class="lyb-name">Bayu Adji Setiawan</h1>
+          <span class="lyb-handle">@lybtech_121154 • Tech Enthusiast &amp; IT Support</span>
+          <p class="lyb-bio">
+            Kreator konten teknologi, blogger, sekaligus penyedia jasa <strong>Servis PC &amp; Laptop</strong>. 
+            Fokus membagikan solusi perangkat keras, tips komputer, kurasi <em>freeware</em>, serta pengembangan konten berbasis SEO dan informasi IT.
+          </p>
+
+          <div class="lyb-cta-group">
+            <a class="lyb-btn lyb-btn-primary" href="https://wa.me/6289527415940?text=Halo%20Mas%20Bayu%20(LybTech),%20saya%20mau%20konsultasi%20terkait%20PC/Laptop." target="_blank" rel="noopener">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg>
+              Konsultasi / Servis PC
+            </a>
+
+            <!-- GANTI LINK CV KAMU DI SINI -->
+            <a class="lyb-btn lyb-btn-secondary" href="https://drive.google.com/" target="_blank" rel="noopener">
+              <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CV
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- AKTIVITAS & LAYANAN UTAMA -->
+      <section class="lyb-section">
+        <h2 class="lyb-sec-title">// Profil &amp; Aktivitas Utama</h2>
+        <div class="lyb-grid-3">
+          <div class="lyb-card">
+            <div class="lyb-card-icon">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Servis PC &amp; Laptop</h3>
+            <p>Melayani perbaikan hardware &amp; software, instalasi OS, upgrade SSD/RAM, pembersihan &amp; repasta untuk wilayah Kelapa Dua, Gading Serpong, dan Tangerang.</p>
+          </div>
+
+          <div class="lyb-card">
+            <div class="lyb-card-icon">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Konten Teknologi &amp; Gaming</h3>
+            <p>Aktif berbagi edukasi seputar tips &amp; trik komputer, rekomendasi perangkat lunak gratis (<em>freeware</em>), serta berita terkini dunia gaming dan teknologi.</p>
+          </div>
+
+          <div class="lyb-card">
+            <div class="lyb-card-icon">
+              <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Blogging &amp; Technical SEO</h3>
+            <p>Mengelola blog teknologi pribadi dengan pendekatan optimasi mesin pencari (SEO) untuk menyajikan panduan IT yang terstruktur dan mudah ditemukan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KEAHLIAN & FOKUS TEKNOLOGI -->
+      <section class="lyb-section">
+        <h2 class="lyb-sec-title">// Keahlian &amp; Fokus</h2>
+        <div class="lyb-skills">
+          <span class="lyb-pill">PC &amp; Laptop Troubleshooting</span>
+          <span class="lyb-pill">Hardware Upgrade &amp; Rakit PC</span>
+          <span class="lyb-pill">Windows &amp; OS Optimization</span>
+          <span class="lyb-pill">Freeware Curation</span>
+          <span class="lyb-pill">Blogging &amp; Technical SEO</span>
+          <span class="lyb-pill">Tech Content Creation</span>
+          <span class="lyb-pill">IT Support &amp; Maintenance</span>
+        </div>
+      </section>
+
+      <!-- KARYA & PLATFORM -->
+      <section class="lyb-section">
+        <h2 class="lyb-sec-title">// Proyek &amp; Platform</h2>
+        <div class="lyb-grid-3">
+          <div class="lyb-card">
+            <span class="lyb-project-tag">WEB &amp; SEO</span>
+            <h3>Portal Blog LybTech</h3>
+            <p>Blog pribadi berisi artikel teknologi, panduan troubleshooting komputer, ulasan perangkat lunak gratis, dan informasi dunia gaming terkini.</p>
+            <!-- GANTI DENGAN LINK BLOGSPOT KAMU -->
+            <a class="lyb-project-link" href="https://NAMABLOGKAMU.blogspot.com" target="_blank" rel="noopener">Kunjungi Blog →</a>
+          </div>
+
+          <div class="lyb-card">
+            <span class="lyb-project-tag">JASA IT LOKAL</span>
+            <h3>LybTech PC Care</h3>
+            <p>Layanan perawatan, perbaikan, dan konsultasi rakit PC/laptop area Kelapa Dua &amp; Gading Serpong dengan pengerjaan rapi dan transparan.</p>
+            <a class="lyb-project-link" href="#kegiatan" onclick="switchTab('kegiatan'); return false;">Lihat Galeri Kegiatan →</a>
+          </div>
+
+          <div class="lyb-card">
+            <span class="lyb-project-tag">EDUKASI &amp; TOOLS</span>
+            <h3>Kurasi Freeware &amp; Tech Tips</h3>
+            <p>Berbagi rekomendasi software legal gratis terbaik, utilitas sistem Windows, serta tips optimasi performa perangkat di media sosial.</p>
+            <a class="lyb-project-link" href="#productivity" onclick="switchTab('productivity'); return false;">Cek Tools Productivity →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- AKUN & TAUTAN RESMI -->
+      <section class="lyb-section">
+        <h2 class="lyb-sec-title">// Akun &amp; Tautan Resmi</h2>
+        <div class="lyb-social-grid">
+          <a class="lyb-social-item" href="https://instagram.com/lybtech_121154" target="_blank" rel="noopener">
+            <span class="lyb-social-icon">
+              <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </span>
+            <div class="lyb-social-label">
+              <small>Instagram</small>
+              <span>@lybtech_121154</span>
+            </div>
+          </a>
+
+          <a class="lyb-social-item" href="https://www.threads.net/@lybtech_121154" target="_blank" rel="noopener">
+            <span class="lyb-social-icon">
+              <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18.1 5.8A8.2 9.2 0 1 0 19.9 14.4C19.5 11.2 17.5 10.3 14.5 10.5C10.5 10.8 8.4 12.2 8.4 14.4C8.4 16.5 10.2 17.4 12.5 17.4C15.2 17.4 16.3 15.5 16.3 12.2C16.3 8.8 14.6 7.0 11.8 7.0C10.0 7.0 8.8 7.9 8.3 9.0" /></svg>
+            </span>
+            <div class="lyb-social-label">
+              <small>Threads</small>
+              <span>@lybtech_121154</span>
+            </div>
+          </a>
+
+          <!-- GANTI LINK FACEBOOK KAMU DI SINI -->
+          <a class="lyb-social-item" href="https://facebook.com/" target="_blank" rel="noopener">
+            <span class="lyb-social-icon">
+              <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </span>
+            <div class="lyb-social-label">
+              <small>Facebook</small>
+              <span>Bayu Adji Setiawan</span>
+            </div>
+          </a>
+
+          <!-- GANTI EMAIL KAMU DI SINI -->
+          <a class="lyb-social-item" href="mailto:emailkamu@gmail.com">
+            <span class="lyb-social-icon">
+              <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <div class="lyb-social-label">
+              <small>Email</small>
+              <span>Hubungi via Email</span>
+            </div>
+          </a>
+
+          <a class="lyb-social-item" href="https://wa.me/6289527415940?text=Halo%20Mas%20Bayu%20(LybTech),%20saya%20mau%20konsultasi%20atau%20tanya%20seputar%20IT." target="_blank" rel="noopener">
+            <span class="lyb-social-icon">
+              <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg>
+            </span>
+            <div class="lyb-social-label">
+              <small>WhatsApp</small>
+              <span>Chat via WhatsApp</span>
+            </div>
+          </a>
+
+          <a class="lyb-social-item" href="https://github.com/bayu121154" target="_blank" rel="noopener">
+            <span class="lyb-social-icon">
+              <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </span>
+            <div class="lyb-social-label">
+              <small>GitHub</small>
+              <span>@bayu121154</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         HALAMAN 2: GALERI KEGIATAN
+         ========================================== -->
+    <div id="tab-kegiatan" class="lyb-tab-panel">
+      <section class="lyb-section">
+        <h2 class="lyb-sec-title">// Dokumentasi &amp; Galeri Kegiatan</h2>
+        <p class="lyb-page-intro">
+          Kumpulan dokumentasi aktivitas lapangan seputar servis PC &amp; laptop, perakitan hardware, upgrade komponen, serta kegiatan teknis IT lainnya. <em>(Klik gambar untuk memperbesar)</em>
         </p>
 
-        <div class="lyb-cta-group">
-          <a class="lyb-btn lyb-btn-primary" href="https://wa.me/6289527415940?text=Halo%20Mas%20Bayu%20(LybTech),%20saya%20mau%20konsultasi%20terkait%20PC/Laptop." target="_blank" rel="noopener">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg>
-            Konsultasi / Servis PC
-          </a>
+        <div class="lyb-grid-3">
+          <!-- FOTO KEGIATAN 1: GANTI src="LINK_FOTO" DENGAN LINK FOTO ASLI KAMU -->
+          <div class="lyb-gallery-card">
+            <div class="lyb-gallery-thumb" onclick="openLightbox(this)">
+              <span class="lyb-gallery-badge">HARDWARE</span>
+              <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80" alt="Rakit PC & Cable Management" />
+            </div>
+            <div class="lyb-gallery-body">
+              <h3>Rakit PC &amp; Cable Management</h3>
+              <p>Perakitan PC custom untuk kebutuhan editing &amp; gaming lengkap dengan penataan kabel rapi dan tes suhu stabil.</p>
+            </div>
+          </div>
 
-          <!-- GANTI LINK CV KAMU DI SINI -->
-          <a class="lyb-btn lyb-btn-secondary" href="https://drive.google.com/" target="_blank" rel="noopener">
-            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download CV
-          </a>
+          <!-- FOTO KEGIATAN 2 -->
+          <div class="lyb-gallery-card">
+            <div class="lyb-gallery-thumb" onclick="openLightbox(this)">
+              <span class="lyb-gallery-badge">MAINTENANCE</span>
+              <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80" alt="Cleaning & Repasta Laptop" />
+            </div>
+            <div class="lyb-gallery-body">
+              <h3>Deep Cleaning &amp; Repasta</h3>
+              <p>Pembersihan debu kipas pendingin dan penggantian thermal paste untuk mengatasi laptop cepat panas / overheat.</p>
+            </div>
+          </div>
+
+          <!-- FOTO KEGIATAN 3 -->
+          <div class="lyb-gallery-card">
+            <div class="lyb-gallery-thumb" onclick="openLightbox(this)">
+              <span class="lyb-gallery-badge">UPGRADE</span>
+              <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80" alt="Upgrade SSD NVMe & RAM" />
+            </div>
+            <div class="lyb-gallery-body">
+              <h3>Upgrade SSD &amp; RAM</h3>
+              <p>Peningkatan performa laptop/PC lemot menggunakan SSD NVMe dan penambahan dual-channel RAM + migrasi sistem.</p>
+            </div>
+          </div>
+
+          <!-- FOTO KEGIATAN 4 -->
+          <div class="lyb-gallery-card">
+            <div class="lyb-gallery-thumb" onclick="openLightbox(this)">
+              <span class="lyb-gallery-badge">SOFTWARE &amp; OS</span>
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Instalasi & Optimasi Sistem" />
+            </div>
+            <div class="lyb-gallery-body">
+              <h3>Instalasi &amp; Optimasi OS</h3>
+              <p>Install ulang Windows bersih bebas bloatware, konfigurasi driver resmi, serta instalasi utilitas &amp; freeware esensial.</p>
+            </div>
+          </div>
         </div>
-      </div>
-    </header>
+      </section>
+    </div>
 
-    <!-- AKTIVITAS & LAYANAN UTAMA -->
-    <section class="lyb-section">
-      <h2 class="lyb-sec-title">// Profil &amp; Aktivitas Utama</h2>
-      <div class="lyb-grid-3">
-        <div class="lyb-card">
-          <div class="lyb-card-icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    <!-- ==========================================
+         HALAMAN 3: PRODUCTIVITY & WORKFLOW
+         ========================================== -->
+    <div id="tab-productivity" class="lyb-tab-panel">
+      <section class="lyb-section">
+        <h2 class="lyb-sec-title">// Productivity Stack &amp; Tools Andalan</h2>
+        <p class="lyb-page-intro">
+          Daftar perangkat lunak gratis (<em>freeware</em>), utilitas sistem, dan alat kerja harian yang saya gunakan serta rekomendasikan untuk menunjang efisiensi kerja IT, blogging, dan troubleshooting.
+        </p>
+
+        <div class="lyb-grid-2">
+          <!-- KATEGORI 1: UTILITAS & TROUBLESHOOTING PC -->
+          <div class="lyb-tool-list">
+            <div class="lyb-tool-item">
+              <div class="lyb-tool-icon">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+              </div>
+              <div class="lyb-tool-info">
+                <h4>HWiNFO &amp; CrystalDiskInfo <span class="lyb-tool-tag">DIAGNOSTIC</span></h4>
+                <p>Memantau suhu prosesor/GPU secara real-time serta mengecek kesehatan SSD &amp; harddisk klien secara akurat.</p>
+              </div>
+            </div>
+
+            <div class="lyb-tool-item">
+              <div class="lyb-tool-icon">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="lyb-tool-info">
+                <h4>Ventoy &amp; Rufus <span class="lyb-tool-tag">BOOTABLE OS</span></h4>
+                <p>Membuat flashdisk multiboot berisi berbagai ISO Windows/Linux &amp; rescue tools dalam satu drive praktis.</p>
+              </div>
+            </div>
+
+            <div class="lyb-tool-item">
+              <div class="lyb-tool-icon">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              </div>
+              <div class="lyb-tool-info">
+                <h4>BCUninstaller &amp; Everything <span class="lyb-tool-tag">WINDOWS TOOLS</span></h4>
+                <p>Pencarian file instan secepat kilat dan pembersihan sisa aplikasi membandel hingga ke registry.</p>
+              </div>
+            </div>
           </div>
-          <h3>Servis PC &amp; Laptop</h3>
-          <p>Melayani perbaikan hardware &amp; software, instalasi OS, upgrade SSD/RAM, pembersihan &amp; repasta untuk wilayah Kelapa Dua, Gading Serpong, dan Tangerang.</p>
+
+          <!-- KATEGORI 2: CONTENT, CODING & SEO -->
+          <div class="lyb-tool-list">
+            <div class="lyb-tool-item">
+              <div class="lyb-tool-icon">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div class="lyb-tool-info">
+                <h4>VS Code &amp; GitHub <span class="lyb-tool-tag">WEB &amp; CODE</span></h4>
+                <p>Pengelolaan script HTML/CSS, template blog, hingga deployment situs statis gratis melalui Vercel.</p>
+              </div>
+            </div>
+
+            <div class="lyb-tool-item">
+              <div class="lyb-tool-icon">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div class="lyb-tool-info">
+                <h4>Google Search Console &amp; PageSpeed <span class="lyb-tool-tag">SEO</span></h4>
+                <p>Audit performa website, pengindeksan artikel blog, dan optimasi kecepatan loading agar ramah mesin pencari.</p>
+              </div>
+            </div>
+
+            <div class="lyb-tool-item">
+              <div class="lyb-tool-icon">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <div class="lyb-tool-info">
+                <h4>Notion &amp; Obsidian <span class="lyb-tool-tag">NOTES &amp; WORKFLOW</span></h4>
+                <p>Mencatat log servis pelanggan, riset kata kunci artikel blog, dan manajemen ide konten teknologi harian.</p>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div class="lyb-card">
-          <div class="lyb-card-icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
-          <h3>Konten Teknologi &amp; Gaming</h3>
-          <p>Aktif berbagi edukasi seputar tips &amp; trik komputer, rekomendasi perangkat lunak gratis (<em>freeware</em>), serta berita terkini dunia gaming dan teknologi.</p>
-        </div>
-
-        <div class="lyb-card">
-          <div class="lyb-card-icon">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
-          <h3>Blogging &amp; Technical SEO</h3>
-          <p>Mengelola blog teknologi pribadi dengan pendekatan optimasi mesin pencari (SEO) untuk menyajikan panduan IT yang terstruktur dan mudah ditemukan.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- KEAHLIAN & FOKUS TEKNOLOGI -->
-    <section class="lyb-section">
-      <h2 class="lyb-sec-title">// Keahlian &amp; Fokus</h2>
-      <div class="lyb-skills">
-        <span class="lyb-pill">PC &amp; Laptop Troubleshooting</span>
-        <span class="lyb-pill">Hardware Upgrade &amp; Rakit PC</span>
-        <span class="lyb-pill">Windows &amp; OS Optimization</span>
-        <span class="lyb-pill">Freeware Curation</span>
-        <span class="lyb-pill">Blogging &amp; Technical SEO</span>
-        <span class="lyb-pill">Tech Content Creation</span>
-        <span class="lyb-pill">IT Support &amp; Maintenance</span>
-      </div>
-    </section>
-
-    <!-- KARYA & PLATFORM -->
-    <section class="lyb-section">
-      <h2 class="lyb-sec-title">// Proyek &amp; Platform</h2>
-      <div class="lyb-grid-3">
-        <div class="lyb-card">
-          <span class="lyb-project-tag">WEB &amp; SEO</span>
-          <h3>Portal Blog LybTech</h3>
-          <p>Blog pribadi berisi artikel teknologi, panduan troubleshooting komputer, ulasan perangkat lunak gratis, dan informasi dunia gaming terkini.</p>
-          <!-- PENTING: GANTI DENGAN LINK BLOGSPOT KAMU -->
-          <a class="lyb-project-link" href="https://NAMABLOGKAMU.blogspot.com" target="_blank" rel="noopener">Kunjungi Blog →</a>
-        </div>
-
-        <div class="lyb-card">
-          <span class="lyb-project-tag">JASA IT LOKAL</span>
-          <h3>LybTech PC Care</h3>
-          <p>Layanan perawatan, perbaikan, dan konsultasi rakit PC/laptop area Kelapa Dua &amp; Gading Serpong dengan pengerjaan rapi dan transparan.</p>
-          <a class="lyb-project-link" href="https://instagram.com/lybtech_121154" target="_blank" rel="noopener">Lihat Dokumentasi IG →</a>
-        </div>
-
-        <div class="lyb-card">
-          <span class="lyb-project-tag">EDUKASI &amp; TOOLS</span>
-          <h3>Kurasi Freeware &amp; Tech Tips</h3>
-          <p>Berbagi rekomendasi software legal gratis terbaik, utilitas sistem Windows, serta tips optimasi performa perangkat di media sosial.</p>
-          <a class="lyb-project-link" href="https://www.threads.net/@lybtech_121154" target="_blank" rel="noopener">Ikuti di Threads →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- AKUN & TAUTAN RESMI -->
-    <section class="lyb-section">
-      <h2 class="lyb-sec-title">// Akun &amp; Tautan Resmi</h2>
-      <div class="lyb-social-grid">
-        <!-- 1. INSTAGRAM -->
-        <a class="lyb-social-item" href="https://instagram.com/lybtech_121154" target="_blank" rel="noopener">
-          <span class="lyb-social-icon">
-            <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </span>
-          <div class="lyb-social-label">
-            <small>Instagram</small>
-            <span>@lybtech_121154</span>
-          </div>
-        </a>
-
-        <!-- 2. THREADS -->
-        <a class="lyb-social-item" href="https://www.threads.net/@lybtech_121154" target="_blank" rel="noopener">
-          <span class="lyb-social-icon">
-            <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18.1 5.8A8.2 9.2 0 1 0 19.9 14.4C19.5 11.2 17.5 10.3 14.5 10.5C10.5 10.8 8.4 12.2 8.4 14.4C8.4 16.5 10.2 17.4 12.5 17.4C15.2 17.4 16.3 15.5 16.3 12.2C16.3 8.8 14.6 7.0 11.8 7.0C10.0 7.0 8.8 7.9 8.3 9.0" /></svg>
-          </span>
-          <div class="lyb-social-label">
-            <small>Threads</small>
-            <span>@lybtech_121154</span>
-          </div>
-        </a>
-
-        <!-- 3. FACEBOOK (GANTI LINK FACEBOOK KAMU DI SINI) -->
-        <a class="lyb-social-item" href="https://facebook.com/" target="_blank" rel="noopener">
-          <span class="lyb-social-icon">
-            <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-          </span>
-          <div class="lyb-social-label">
-            <small>Facebook</small>
-            <span>Bayu Adji Setiawan</span>
-          </div>
-        </a>
-
-        <!-- 4. EMAIL (GANTI ALAMAT EMAIL KAMU DI SINI) -->
-        <a class="lyb-social-item" href="mailto:emailkamu@gmail.com">
-          <span class="lyb-social-icon">
-            <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          </span>
-          <div class="lyb-social-label">
-            <small>Email</small>
-            <span>Hubungi via Email</span>
-          </div>
-        </a>
-
-        <!-- 5. WHATSAPP -->
-        <a class="lyb-social-item" href="https://wa.me/6289527415940?text=Halo%20Mas%20Bayu%20(LybTech),%20saya%20mau%20konsultasi%20atau%20tanya%20seputar%20IT." target="_blank" rel="noopener">
-          <span class="lyb-social-icon">
-            <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></svg>
-          </span>
-          <div class="lyb-social-label">
-            <small>WhatsApp</small>
-            <span>Chat via WhatsApp</span>
-          </div>
-        </a>
-
-        <!-- 6. GITHUB (GANTI LINK & USERNAME GITHUB KAMU DI SINI) -->
-        <a class="lyb-social-item" href="https://github.com/username-kamu" target="_blank" rel="noopener">
-          <span class="lyb-social-icon">
-            <svg width="22" height="22" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          </span>
-          <div class="lyb-social-label">
-            <small>GitHub</small>
-            <span>Lihat Repository</span>
-          </div>
-        </a>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <footer class="lyb-footer">
       &copy; LybTech (Bayu Adji Setiawan) • Kelapa Dua, Tangerang • Built for Tech &amp; Informatics
     </footer>
   </main>
+
+  <!-- MODAL LIGHTBOX UNTUK PERBESAR FOTO KEGIATAN -->
+  <div id="lybLightbox" class="lyb-lightbox" onclick="closeLightbox(event)">
+    <div class="lyb-lightbox-content">
+      <img id="lybLightboxImg" src="" alt="Preview Kegiatan" />
+      <div class="lyb-lightbox-caption">
+        <span id="lybLightboxTitle"></span>
+        <button class="lyb-lightbox-close" onclick="closeLightbox(event, true)">Tutup ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabName) {
+      // Nonaktifkan semua tombol & panel
+      document.querySelectorAll('.lyb-tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelectorAll('.lyb-tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+
+      // Aktifkan tombol & panel yang dipilih
+      const targetBtn = document.querySelector(`.lyb-tab-btn[data-tab="${tabName}"]`);
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      if (targetBtn && targetPanel) {
+        targetBtn.classList.add('active');
+        targetPanel.classList.add('active');
+        history.replaceState(null, null, '#' + tabName);
+      }
+    }
+
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      const cardBody = el.parentElement.querySelector('.lyb-gallery-body h3');
+      document.getElementById('lybLightboxImg').src = img.src;
+      document.getElementById('lybLightboxTitle').textContent = cardBody ? cardBody.textContent : img.alt;
+      document.getElementById('lybLightbox').classList.add('open');
+    }
+
+    function closeLightbox(e, force) {
+      if (force || e.target.id === 'lybLightbox') {
+        document.getElementById('lybLightbox').classList.remove('open');
+      }
+    }
+
+    // Buka tab otomatis jika URL memakai hash (#kegiatan atau #productivity)
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (['profil', 'kegiatan', 'productivity'].includes(hash)) {
+        switchTab(hash);
+      }
+    });
+
+    // Tutup modal gambar dengan tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('lybLightbox').classList.remove('open');
+      }
+    });
+  </script>
 </body>
 </html>
